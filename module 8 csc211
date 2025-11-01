@@ -1,0 +1,44 @@
+import javax.swing.JOptionPane;
+
+public class GradeDemo {
+   public static void main(String[] args) {
+      String input;
+      int numQuestions;
+      int numMissed;
+      double minPassingScore;
+      double pointsEach;
+      double score;
+
+      input = JOptionPane.showInputDialog("How many questions are on the exam?");
+      numQuestions = Integer.parseInt(input);
+
+      input = JOptionPane.showInputDialog("How many questions did the student miss?");
+      numMissed = Integer.parseInt(input);
+
+      input = JOptionPane.showInputDialog("What is the minimum passing score?");
+      minPassingScore = Double.parseDouble(input);
+
+      pointsEach = 100.0 / numQuestions;
+      score = 100.0 - (numMissed * pointsEach);
+
+      GradedActivity grade = new GradedActivity();
+      grade.setScore(score);
+
+      String message = String.format(
+            "Each question counts %.2f points.\n" +
+            "The student’s score is %.2f.\n" +
+            "The grade for that test is %s.\n" +
+            "Minimum passing score is %.2f.\n" +
+            "%s",
+            pointsEach,
+            score,
+            grade.getGrade(),
+            minPassingScore,
+            (score >= minPassingScore ? "The student passed." : "The student did not pass.")
+      );
+
+      JOptionPane.showMessageDialog(null, message);
+      System.exit(0);
+   }
+}
+
